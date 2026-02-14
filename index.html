@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Vionia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="texture-overlay"></div>
+
+    <div class="main-container">
+        <div class="love-typography">
+            <span class="letter l">L</span>
+            <span class="letter o">O</span>
+            
+            <div id="mailButton" class="mail-link">
+                <div class="mail-icon">
+                    <span>✉️</span>
+                    <p class="click-text">click this</p>
+                </div>
+            </div>
+
+            <span class="letter v">V</span>
+            <span class="letter e">E</span>
+        </div>
+
+        <div class="image-wrapper">
+            <img src="tulip_bouquet.png" alt="Tulip Bouquet" class="tulip-img">
+        </div>
+
+        <div class="content-overlay">
+            <h2 class="recipient-name">VIONIA</h2>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('mailButton').addEventListener('click', function() {
+            // Berikan efek transisi keluar sebelum pindah
+            document.querySelector('.main-container').style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = "index2.html"; // Pastikan nama file halaman kedua benar
+            }, 500);
+        });
+    </script>
+</body>
+</html>

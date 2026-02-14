@@ -1,0 +1,133 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #4a5d4d; /* Hijau gelap estetik */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+    font-family: 'Helvetica', sans-serif;
+}
+
+/* Tekstur Kertas */
+.texture-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.12;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* KANVAS UTAMA - Dibuat lebih tinggi agar tidak sesak */
+.scrapbook-canvas {
+    position: relative;
+    width: 450px;
+    min-height: 1300px; 
+    background: #e5e2d9;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    overflow: hidden;
+    margin-bottom: 50px;
+}
+
+/* Bingkai Foto Global */
+.frame {
+    position: absolute;
+    background: white;
+    padding: 8px 8px 25px 8px;
+    box-shadow: 2px 5px 15px rgba(0,0,0,0.15);
+}
+
+.frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- TATA LETAK FOTO (DISEBAR SECARA PROPORSIONAL) --- */
+
+.f1 { width: 120px; height: 150px; top: 120px; left: 25px; transform: rotate(-6deg); }
+.f2 { width: 130px; height: 160px; top: 90px; right: 30px; transform: rotate(4deg); }
+
+.f3 { width: 110px; height: 140px; top: 300px; left: 40px; transform: rotate(8deg); }
+.f4 { width: 110px; height: 140px; top: 280px; right: 40px; transform: rotate(-5deg); }
+
+/* FOTO UTAMA DI TENGAH */
+.f-main { 
+    width: 280px; height: 260px; 
+    top: 500px; left: 50%; 
+    transform: translateX(-50%) rotate(-1deg); 
+    z-index: 10; 
+    padding-bottom: 45px;
+}
+
+.f5 { width: 125px; height: 160px; top: 820px; left: 30px; transform: rotate(-4deg); }
+.f6 { width: 120px; height: 150px; top: 850px; right: 35px; transform: rotate(6deg); }
+
+.f7 { width: 180px; height: 140px; top: 1030px; left: 50px; transform: rotate(3deg); z-index: 5; }
+.f8 { width: 100px; height: 120px; top: 1060px; right: 40px; transform: rotate(-8deg); }
+
+/* Pin Dekorasi */
+.main-pin {
+    position: absolute;
+    top: 10px; left: 50%;
+    transform: translateX(-50%);
+    width: 14px; height: 14px;
+    background: #d63031;
+    border-radius: 50%;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.header-tape {
+    position: absolute;
+    top: 35px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.recap-title {
+    font-size: 20px;
+    background: white;
+    padding: 5px 15px;
+    border: 1px solid #ddd;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* --- MUSIC PLAYER FIX --- */
+.music-player {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 75px;
+    background: #1e272e;
+    border-radius: 15px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    color: white;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.album-art { width: 50px; height: 50px; margin-right: 15px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+.album-art img { width: 100%; height: 100%; object-fit: cover; }
+.track-info { flex-grow: 1; }
+.track-name { font-size: 12px; font-weight: bold; }
+.artist { font-size: 10px; opacity: 0.6; }
+.controls { display: flex; gap: 15px; font-size: 16px; margin-left: 10px; }
+
+.polaroid-text {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 10px;
+}

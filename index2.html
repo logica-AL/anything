@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Check - For Vionia</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <div class="texture-overlay"></div>
+
+    <div class="page-wrapper">
+        <div class="torn-paper-edge"></div>
+
+        <div class="login-card">
+            <h1 class="title">Security Check</h1>
+            <p class="instruction">Masukkan kode rahasia untuk membuka pesan selanjutnya.</p>
+            
+            <div class="input-group">
+                <input type="password" id="passwordField" placeholder="Masukkan 8 digit angka...">
+                <button onclick="checkPassword()">UNLOCK</button>
+            </div>
+
+            <p id="message" class="hint-message"></p>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pw = document.getElementById('passwordField').value;
+            const msg = document.getElementById('message');
+
+            if (pw === "14022026") {
+                msg.style.color = "#2ecc71";
+                msg.innerText = "Password Benar! Membuka halaman...";
+                setTimeout(() => {
+                    window.location.href = "index3.html"; // Pastikan file ini ada nanti
+                }, 1500);
+            } else {
+                msg.style.color = "#e74c3c";
+                msg.innerText = "Password Salah! Hint: Tanggal jadian kita ❤️";
+                // Animasi getar jika salah
+                document.querySelector('.login-card').classList.add('shake');
+                setTimeout(() => {
+                    document.querySelector('.login-card').classList.remove('shake');
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>

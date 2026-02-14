@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Letter - Vionia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f2f1ed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .texture-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0.05;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            animation: fadeIn 1.5s ease-out;
+            padding: 20px;
+        }
+
+        .title-small { font-size: 14px; letter-spacing: 8px; text-transform: uppercase; color: #333; margin-bottom: 10px; }
+        .title-large { font-family: 'Brush Script MT', cursive; font-size: 60px; color: #2c2c2c; line-height: 1.2; }
+        .date-info { margin-top: 40px; font-size: 18px; letter-spacing: 4px; font-weight: bold; color: #2c2c2c; }
+        .sub-text { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #777; margin-top: 5px; }
+
+        .password-box {
+            margin-top: 50px;
+            background: white;
+            padding: 35px;
+            border-radius: 2px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+            border: 1px solid #e0e0e0;
+            display: inline-block;
+            width: 380px;
+            min-height: 250px;
+            transition: all 0.5s ease;
+        }
+
+        .question { font-size: 14px; color: #333; margin-bottom: 20px; font-weight: bold; line-height: 1.5; }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            outline: none;
+            text-align: center;
+            font-family: 'Georgia', serif;
+            font-size: 14px;
+            margin-bottom: 20px;
+            background: transparent;
+        }
+
+        .options-container {
+            text-align: left;
+            margin-bottom: 25px;
+            padding-left: 20px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 15px;
+            color: #444;
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        .option-item input {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        button { 
+            background: #2c2c2c; 
+            color: white; 
+            border: none; 
+            padding: 12px 25px; 
+            font-size: 11px; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            cursor: pointer; 
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #000; }
+        .hidden { display: none; }
+        .shake { animation: shake 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+    </style>
+</head>
+<body>
+
+    <div class="texture-overlay"></div>
+
+    <div class="container">
+        <p class="title-small">I Wanna Give</p>
+        <h1 class="title-large">Valentine Letter</h1>
+        <h1 class="title-large" style="font-family: 'Brush Script MT', cursive; margin-left: -50px;">For  You</h1>
+
+        <div class="date-info">14.02.2026</div>
+        <p class="sub-text">Halo cewe Aku</p>
+
+        <div class="password-box" id="lock-box">
+            
+            <div id="step1">
+                <p class="question">Siapa nama lengkap cowo kamu?</p>
+                <p style="font-size: 11px; color: #999; margin-bottom: 15px;">{format : Vionia Fa}</p>
+                <input type="text" id="ans1" class="input-field" placeholder="Ketik nama lengkapnya...">
+                <button onclick="checkStep1()">Unlock</button>
+            </div>
+
+            <div id="step2" class="hidden">
+                <p class="question">Siapa Cewenya Logica?</p>
+                <p style="font-size: 11px; color: #999; margin-bottom: 10px;">(Pilih jawaban yang benar)</p>
+                
+                <div class="options-container">
+                    <label class="option-item">
+                        <input type="checkbox" id="check1"> Vionia Fatimatul Nuraini
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="check2"> Aku
+                    </label>
+                </div>
+
+                <button onclick="checkStep2()">Unlock Letter</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const box = document.getElementById('lock-box');
+
+        function checkStep1() {
+            const val = document.getElementById('ans1').value.trim();
+            if (val === "Logica Fikru Al Farabi") {
+                document.getElementById('step1').classList.add('hidden');
+                document.getElementById('step2').classList.remove('hidden');
+            } else {
+                applyShake();
+                alert("Salah sayang, sing iling.......");
+            }
+        }
+
+        function checkStep2() {
+            const isVioniaChecked = document.getElementById('check1').checked;
+            const isAkuChecked = document.getElementById('check2').checked;
+
+            // Logika: Harus centang dua-duanya
+            if (isVioniaChecked && isAkuChecked) {
+                alert("Bener banget! I Love You So Much Sayang ❤️");
+                window.location.href = "index6.html";
+            } else if (!isVioniaChecked && !isAkuChecked) {
+                applyShake();
+                alert("Pilih dulu jawabannya sayang..");
+            } else {
+                applyShake();
+                alert("Masih kurang tepat, coba pikir lagiiii...... ");
+            }
+        }
+
+        function applyShake() {
+            box.classList.add('shake');
+            setTimeout(() => box.classList.remove('shake'), 500);
+        }
+    </script>
+
+</body>
+</html>

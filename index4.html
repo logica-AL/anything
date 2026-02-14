@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Best Moments - Vionia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f2f1ed; 
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .texture-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0.05;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+
+        /* --- IKON RANDOM --- */
+        .floating-icon {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.25;
+            z-index: 1;
+            filter: grayscale(100%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .icon-star { top: 10%; left: 10%; width: 25px; }
+        .icon-sparkle { top: 20%; right: 15%; width: 20px; animation-delay: 1s; }
+        .icon-tulip { bottom: 5%; left: 5%; width: 90px; filter: none; opacity: 0.3; transform: scaleX(-1); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 750px;
+            text-align: center;
+            padding: 60px 20px 100px 20px; /* Padding bawah ditambah untuk tombol */
+            z-index: 10;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .main-photo {
+            width: 100%;
+            max-height: 550px;
+            object-fit: cover;
+            border-radius: 2px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.03);
+            margin-bottom: 50px;
+        }
+
+        .headline {
+            font-size: 20px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #2c2c2c;
+            margin-bottom: 35px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .description {
+            font-size: 15px;
+            color: #4a4a4a;
+            line-height: 2.2;
+            max-width: 650px;
+            margin: 0 auto 40px auto;
+            letter-spacing: 0.3px;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .love-note {
+            display: block;
+            margin-top: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #2c2c2c;
+            font-style: normal;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        .signature-group {
+            margin-top: 40px;
+        }
+
+        .signature {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 36px;
+            color: #333;
+            line-height: 1.2;
+        }
+
+        /* --- TOMBOL NEXT EDITORIAL --- */
+        .next-page {
+            position: fixed;
+            bottom: 40px;
+            right: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: #2c2c2c;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            z-index: 1000;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards 3s; /* Muncul paling akhir */
+            transition: 0.3s;
+        }
+
+        .next-page:hover {
+            opacity: 0.6;
+            transform: translateX(5px);
+        }
+
+        .arrow-line {
+            width: 40px;
+            height: 1px;
+            background: #2c2c2c;
+            position: relative;
+        }
+
+        .arrow-line::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -4px;
+            width: 8px;
+            height: 8px;
+            border-top: 1px solid #2c2c2c;
+            border-right: 1px solid #2c2c2c;
+            transform: rotate(45deg);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="texture-overlay"></div>
+
+    <svg class="floating-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+    <svg class="floating-icon icon-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-11.314l.707.707m11.314 11.314l.707-.707"/></svg>
+    <img src="tulip_bouquet.png" class="floating-icon icon-tulip">
+
+    <div class="container">
+        <img src="hal4.jpg" alt="Best Moment" class="main-photo">
+
+        <h1 class="headline">Your eyes Your Smile and anything about you</h1>
+
+        <div class="description">
+            Terimakasih banyak ya sayangg atas datang nya kamu di hidup aku, 
+            kayak aku bahagia bangett bangettt bisa kenal deket dapat cewe se indah se wah kamu. 
+            Terus tumbuh yaa menjadi manusia sebaik-baiknya, semoga kamu di jaga selalu oleh tuhan, 
+            doaku menyertaimu sayang, dan aku pengen liat kamu achieve banyak keberhasilan 
+            dan keraihan mimpi-mimpi kamu. 
+            <br><br>
+            Aku bakal jadi orang pertama who so appreciate you in reach every ur dreams that will come thrue.
+            
+            <span class="love-note">I LOVE YOU SO MUCH SAYANG, Vionia Fatimatul Nuraini</span>
+        </div>
+
+        <div class="signature-group">
+            <div class="signature">A Man Who Fight For U.</div>
+            <div class="signature">Logica</div>
+        </div>
+    </div>
+
+    <a href="index5.html" class="next-page">
+        <span>Next</span>
+        <div class="arrow-line"></div>
+    </a>
+
+</body>
+</html>

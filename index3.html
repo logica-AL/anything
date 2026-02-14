@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Recap - Vionia</title>
+    <style>
+        /* --- CSS DASAR --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #4a5d4d; /* Hijau gelap estetik */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+            font-family: 'Helvetica', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Efek Tekstur Kertas Berpasir */
+        .texture-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 2000; 
+            opacity: 0.12;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Kanvas Scrapbook */
+        .scrapbook-canvas {
+            position: relative;
+            width: 450px;
+            min-height: 1450px; 
+            background: #e5e2d9;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+
+        /* Pin Merah di Atas */
+        .main-pin {
+            position: absolute;
+            top: 10px; left: 50%;
+            transform: translateX(-50%);
+            width: 14px; height: 14px;
+            background: #d63031;
+            border-radius: 50%;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-tape {
+            position: absolute;
+            top: 35px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .recap-title {
+            font-size: 18px;
+            background: white;
+            padding: 5px 20px;
+            border: 1px solid #ddd;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 2px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            color: #333;
+        }
+
+        /* Bingkai Foto Polaroid */
+        .frame {
+            position: absolute;
+            background: white;
+            padding: 8px 8px 30px 8px; 
+            box-shadow: 2px 5px 15px rgba(0,0,0,0.15);
+            opacity: 0; 
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- Tata Letak Foto --- */
+        .f1 { width: 120px; height: 150px; top: 120px; left: 25px; transform: rotate(-6deg); animation-delay: 0.2s; }
+        .f2 { width: 130px; height: 160px; top: 90px; right: 30px; transform: rotate(4deg); animation-delay: 0.4s; }
+        .f3 { width: 110px; height: 140px; top: 300px; left: 40px; transform: rotate(8deg); animation-delay: 0.6s; }
+        .f4 { width: 110px; height: 140px; top: 280px; right: 40px; transform: rotate(-5deg); animation-delay: 0.8s; }
+
+        .f-main { 
+            width: 280px; height: 260px; 
+            top: 500px; left: 50%; 
+            transform: translateX(-50%) rotate(-1deg); 
+            z-index: 10; 
+            padding-bottom: 50px;
+            animation-delay: 1s;
+        }
+
+        .f5 { width: 125px; height: 160px; top: 820px; left: 30px; transform: rotate(-4deg); animation-delay: 1.2s; }
+        .f6 { width: 120px; height: 150px; top: 850px; right: 35px; transform: rotate(6deg); animation-delay: 1.4s; }
+        .f7 { width: 180px; height: 140px; top: 1030px; left: 50px; transform: rotate(3deg); animation-delay: 1.6s; }
+        .f8 { width: 100px; height: 120px; top: 1060px; right: 40px; transform: rotate(-8deg); animation-delay: 1.8s; }
+
+        .polaroid-text {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 10px;
+            color: #333;
+        }
+
+        /* Tombol Next */
+        .next-btn {
+            position: absolute;
+            bottom: 150px;
+            right: 40px;
+            background: white;
+            color: #4a5d4d;
+            padding: 8px 20px;
+            text-decoration: none;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            border: 1px solid #ddd;
+            box-shadow: 3px 3px 0px #4a5d4d;
+            z-index: 100;
+            transition: 0.3s;
+            transform: rotate(5deg);
+            opacity: 0;
+            animation: fadeInUp 1s ease 2.5s forwards;
+        }
+
+        .next-btn:hover {
+            background: #4a5d4d;
+            color: white;
+            box-shadow: 0px 0px 0px #4a5d4d;
+            transform: rotate(0deg) scale(1.1);
+        }
+
+        /* Music Player Bar */
+        .music-player {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 75px;
+            background: #1e272e;
+            border-radius: 15px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            color: white;
+            z-index: 1000; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            animation: fadeInUp 1s ease 2s forwards;
+            opacity: 0;
+        }
+
+        .album-art { width: 50px; height: 50px; margin-right: 15px; border-radius: 8px; overflow: hidden; }
+        .album-art img { width: 100%; height: 100%; object-fit: cover; }
+        .track-info { flex-grow: 1; }
+        .track-name { font-size: 12px; font-weight: bold; }
+        .artist { font-size: 10px; opacity: 0.6; }
+        .controls { font-size: 20px; cursor: pointer; padding: 10px; }
+
+        /* Animasi Muncul */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1) rotate(inherit); }
+        }
+
+        /* Perbaikan untuk foto utama */
+        .f-main { transform: translateX(-50%) rotate(-1deg); }
+
+        @media (max-width: 500px) {
+            .scrapbook-canvas { width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="texture-overlay"></div>
+
+    <div class="scrapbook-canvas">
+        <div class="main-pin"></div>
+        <div class="header-tape">
+            <h1 class="recap-title">OUR MOMENTS</h1>
+        </div>
+
+        <div class="frame f1"><img src="foto4.JPG"></div>
+        <div class="frame f2"><img src="foto3.jpeg"></div>
+        <div class="frame f3"><img src="foto5.JPG"></div>
+        <div class="frame f4"><img src="foto1.JPG"></div>
+
+        <div class="frame f-main">
+            <img src="foto.JPG"> 
+            <p class="polaroid-text">Di Bumi yang Luas Ini, Bahagia Bertemu Kamu.</p>
+        </div>
+
+        <div class="frame f5"><img src="foto2.jpeg"></div>
+        <div class="frame f6"><img src="foto7.JPG"></div>
+        <div class="frame f7"><img src="foto6.jpeg"></div>
+        <div class="frame f8"><img src="foto8.JPG"></div>
+
+        <a href="index4.html" class="next-btn" id="random-next">Next →</a>
+
+        <div class="music-player">
+            <div class="album-art"><img src="foto9.jpeg"></div>
+            <div class="track-info">
+                <span style="font-size: 8px; border: 1px solid rgba(255,255,255,0.4); padding: 2px 5px; border-radius: 4px;">ON REPEAT</span>
+                <p class="track-name">Ramai Sepi Bersama</p>
+                <p class="artist">Hindia</p>
+            </div>
+            <div class="controls">
+                <span id="play-btn">▶</span> 
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgm" loop preload="auto">
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('bgm');
+        const playBtn = document.getElementById('play-btn');
+        const nextBtn = document.getElementById('random-next');
+
+        // Fungsi Putar/Jeda Musik
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    playBtn.innerText = "II";
+                }).catch(e => {
+                    console.log("Gagal putar: ", e);
+                });
+            } else {
+                audio.pause();
+                playBtn.innerText = "▶";
+            }
+        }
+
+        // Aktifkan musik otomatis saat user pertama kali klik di mana saja di layar
+        document.body.addEventListener('click', function() {
+            if (audio.paused) {
+                togglePlay();
+            }
+        }, { once: true });
+
+        // Tombol kontrol manual
+        playBtn.addEventListener('click', function(e) {
+            e.stopPropagation(); // Mencegah bentrok dengan event body klik
+            togglePlay();
+        });
+
+        // Posisi tombol Next sedikit acak biar estetik
+        function randomizeButton() {
+            const randomRotate = Math.floor(Math.random() * 15) - 7;
+            nextBtn.style.transform = `rotate(${randomRotate}deg)`;
+        }
+
+        window.onload = randomizeButton;
+    </script>
+
+</body>
+</html>
